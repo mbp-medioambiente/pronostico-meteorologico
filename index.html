@@ -116,7 +116,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline-color:var(
 <div class="reading-item"><strong>Condiciones previstas</strong><p id="reading-conditions">Sin datos disponibles.</p></div>
 <div class="reading-item reading-caution"><strong>Precaución operativa</strong><p id="reading-caution">Verificar las condiciones locales antes de iniciar trabajos.</p></div>
 </section>
-<section class="panel daily-forecast"><div class="section-head"><h2>🗓️ Pronóstico por día</h2><span class="muted">Mañana · tarde · noche · madrugada</span></div><div class="tablewrap"><table class="forecast"><thead><tr><th>Día</th><th class="period">Madrugada</th><th class="period">Mañana</th><th class="period">Tarde</th><th class="period">Noche</th><th>Máx. / mín.</th><th>Lluvia (mm)*</th></tr></thead><tbody id="diario"></tbody></table></div><p class="note">* El acumulado diario solo suma intervalos horarios de 1 hora disponibles. Se indica «parcial» cuando no hay 24 intervalos. Los iconos representan las condiciones estimadas, no observaciones.</p></section>
+<section class="panel daily-forecast"><div class="section-head"><h2>🗓️ Pronóstico por día</h2><span class="muted">Mañana · tarde · noche · madrugada</span></div><div class="tablewrap"><table class="forecast"><thead><tr><th>Día</th><th class="period">Madrugada</th><th class="period">Mañana</th><th class="period">Tarde</th><th class="period">Noche</th><th>Máx. / mín.</th><th>Lluvia (mm)*</th></tr></thead><tbody id="diario"></tbody></table></div><p class="note">* El acumulado diario integra los intervalos de 1, 6 o 12 horas disponibles en MET Norway. Se indica «parcial» cuando la cobertura no completa 24 horas. Los iconos representan condiciones estimadas.</p></section>
 <section class="print-reading daily-reading" aria-label="Interpretación de los próximos días">
 <h2>Interpretación de los próximos días</h2>
 <p class="reading-period" id="daily-period">Horizonte de pronóstico</p>
@@ -143,6 +143,36 @@ const fecha=iso=>new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekda
 const dia=iso=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));
 const localHour=iso=>Number(new Intl.DateTimeFormat('en-GB',{timeZone:'America/Lima',hour:'2-digit',hourCycle:'h23'}).format(new Date(iso)));
 const val=(x,k)=>x.data?.instant?.details?.[k];const rain=x=>x.data?.next_1_hours?.details?.precipitation_amount;
+function precipBlock(x){
+ for(const hours of [1,6,12]){
+  const amount=x.data?.["next_"+hours+"_hours"]?.details?.precipitation_amount;
+  if(Number.isFinite(amount))return {amount,hours};
+ }
+ return null;
+}
+function dailyForecast(list){
+ const days=new Map(),ensure=(key,time)=>{
+  if(!days.has(key))days.set(key,{time,parts:[[],[],[],[]],t:[],sum:0,count:0});
+  return days.get(key);
+ };
+ for(const x of list){
+  const k=dia(x.time),d=ensure(k,x.time),h=localHour(x.time),part=h<6?0:h<12?1:h<18?2:3;
+  d.parts[part].push(x);
+  const t=val(x,"air_temperature");if(Number.isFinite(t))d.t.push(t);
+ }
+ let coveredUntil=0;
+ for(const x of list){
+  const block=precipBlock(x),start=Date.parse(x.time);
+  if(!block||!Number.isFinite(start)||start<coveredUntil)continue;
+  const end=start+block.hours*3600000,share=block.amount/block.hours;
+  for(let t=start;t<end;t+=3600000){
+   const stamp=new Date(t+1800000).toISOString(),d=ensure(dia(stamp),stamp);
+   d.sum+=share;d.count++;
+  }
+  coveredUntil=end;
+ }
+ return days;
+}
 const symbol=x=>x.data?.next_1_hours?.summary?.symbol_code||x.data?.next_6_hours?.summary?.symbol_code||x.data?.next_12_hours?.summary?.symbol_code||'';
 function icon(code){if(!code)return '🌡️';if(/thunder/.test(code))return '⛈️';if(/snow|sleet/.test(code))return '🌨️';if(/rain|drizzle/.test(code))return /sun|clearsky|fair/.test(code)?'🌦️':'🌧️';if(/fog/.test(code))return '🌫️';if(/partlycloudy/.test(code))return '⛅';if(/cloudy/.test(code))return '☁️';if(/clearsky|fair/.test(code))return /night/.test(code)?'🌙':'☀️';return '🌤️';}
 function url(s){return `${API}?lat=${s.lat.toFixed(4)}&lon=${s.lon.toFixed(4)}${Number.isFinite(s.altitude)?'&altitude='+Math.round(s.altitude):''}`;}
@@ -274,7 +304,7 @@ function updateDailyReading(days,now){
 function render(data){const items=data?.properties?.timeseries;if(!Array.isArray(items)||!items.length)throw Error('No hay datos meteorológicos.');lastData=data;const now=Date.now();const list=items.filter(x=>new Date(x.time).getTime()>=now-3600000);if(!list.length)throw Error('No hay datos futuros.');const first=list[0],r=rain(first);$('lluvia').textContent=Number.isFinite(r)?fmt(r)+' mm':'Sin dato';$('temp').textContent=Number.isFinite(val(first,'air_temperature'))?fmt(val(first,'air_temperature'))+' °C':'Sin dato';$('humedad').textContent=Number.isFinite(val(first,'relative_humidity'))?fmt(val(first,'relative_humidity'),0)+' %':'Sin dato';$('viento').textContent=Number.isFinite(val(first,'wind_speed'))?fmt(val(first,'wind_speed'))+' m/s':'Sin dato';
  const next24=list.filter(x=>new Date(x.time).getTime()<now+24*3600000&&Number.isFinite(rain(x)));const sum24=next24.reduce((s,x)=>s+rain(x),0),threshold=Number($('umbral').value)||10;const complete=next24.length>=23;const a=$('alerta');a.className='alert'+(sum24>=threshold?' danger':sum24>=threshold*.6?' warn':'');a.replaceChildren();const badge=document.createElement('div');badge.className='badge';badge.textContent=sum24>=threshold?'🚨':sum24>=threshold*.6?'⚠️':'✅';const content=document.createElement('div');const strong=document.createElement('strong');strong.textContent=sum24>=threshold?'ALERTA DE PRECIPITACIÓN':sum24>=threshold*.6?'PRECAUCIÓN POR PRECIPITACIÓN':'PRECIPITACIÓN BAJO EL UMBRAL';const small=document.createElement('small');small.textContent=`Acumulado estimado: ${fmt(sum24)} mm en ${next24.length} intervalos horarios disponibles, frente al umbral configurable de ${fmt(threshold)} mm / 24 h. ${complete?'':'Cobertura incompleta: interpretar con precaución.'}`;content.append(strong,small);a.append(badge,content);
  updatePrintReading(list,now);const first24=list.slice(0,24);drawGraph(first24);$('horario').replaceChildren();for(const x of first24)row('horario',[fecha(x.time)+' '+hora(x.time)+':00',icon(symbol(x)),fmt(rain(x)),fmt(val(x,'air_temperature')),fmt(val(x,'relative_humidity'),0),fmt(val(x,'wind_speed'))]);
- const days=new Map();for(const x of list){const k=dia(x.time);if(!days.has(k))days.set(k,{time:x.time,parts:[[],[],[],[]],t:[],sum:0,count:0});const d=days.get(k),h=localHour(x.time),part=h<6?0:h<12?1:h<18?2:3;d.parts[part].push(x);const t=val(x,'air_temperature');if(Number.isFinite(t))d.t.push(t);const p=rain(x);if(Number.isFinite(p)){d.sum+=p;d.count++;}}
+ const days=dailyForecast(list);
  const displayedDays=[...days.values()].slice(0,9);updateDailyReading(displayedDays,now);
  $('diario').replaceChildren();for(const d of displayedDays){const icons=d.parts.map(part=>{if(!part.length)return '—';const mid=part[Math.floor(part.length/2)];return icon(symbol(mid));});row('diario',[fecha(d.time),...icons,d.t.length?`${fmt(Math.max(...d.t),0)}° / ${fmt(Math.min(...d.t),0)}°`:'—',d.count?`${fmt(d.sum)}${d.count<24?' (parcial)':''}`:'Sin dato']);}
 }
