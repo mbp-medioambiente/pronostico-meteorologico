@@ -1,0 +1,283 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#00557E"><title>Meteo Operaciones | 6 ubicaciones</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:#17334d;background:#eef4fb}*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button{cursor:pointer}header{background:linear-gradient(120deg,#0e3153,#0c6389);color:white;padding:24px 18px 82px}.wrap{max-width:1120px;margin:auto}.brand{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.8}.title{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin:7px 0}.subtitle{opacity:.82;margin:0}main{max-width:1120px;margin:-57px auto 25px;padding:0 14px}.panel{background:#fff;border:1px solid #dae6f2;border-radius:18px;padding:20px;margin-bottom:17px;box-shadow:0 8px 25px #163f6510}.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap}.field{flex:1;min-width:200px}label{display:block;font-size:.82rem;font-weight:750;color:#506b82;margin-bottom:6px}select,input{background:white;border:1px solid #c9d8e7;border-radius:10px;padding:11px;width:100%;color:#16354c}button{border:0;border-radius:10px;padding:11px 18px;background:#086d9e;color:#fff;font-weight:750}button:hover{filter:brightness(1.07)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffbf4d;outline-offset:2px}button:disabled{opacity:.6}.location{font-size:.83rem;color:#607b91;margin:12px 0 0}.status{margin-top:12px;color:#35647d;font-size:.86rem}.error{color:#ad3939}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}.metric{background:white;border:1px solid #dae6f2;border-radius:17px;padding:18px;box-shadow:0 5px 15px #153d5b0b}.metric .icon{font-size:1.6rem}.metric .label{font-size:.81rem;color:#668097;margin-top:7px}.metric strong{display:block;font-size:clamp(1.35rem,2.6vw,2rem);margin:8px 0;color:#173d59}.metric:first-child{background:linear-gradient(140deg,#e3f5ff,#fff)}.alert{border-radius:16px;padding:18px 20px;margin-bottom:18px;border:1px solid #bcded0;background:#ecfbf4;color:#165d40;display:flex;gap:14px;align-items:center}.alert.warn{background:#fff2d9;border-color:#f1ce8d;color:#895310}.alert.danger{background:#ffebeb;border-color:#f5b7b7;color:#a12a2a}.alert .badge{font-size:1.7rem}.alert strong{display:block;font-size:1rem}.alert small{display:block;margin-top:4px;line-height:1.5}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}h2{font-size:1.13rem;margin:0;color:#183a55}.muted{font-size:.82rem;color:#70879a}.tabs{display:flex;background:#eef4fa;border-radius:11px;padding:4px;gap:4px}.tabs button{background:transparent;color:#46667d;padding:8px 18px}.tabs button.active{background:white;color:#096c9b;box-shadow:0 2px 7px #193e611b}.chartbox{overflow-x:auto}.chartbox svg{display:block;width:100%;min-width:690px;height:auto}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:#587184;margin-top:12px}.legend b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}.tablewrap{overflow-x:auto}.forecast{width:100%;border-collapse:collapse;min-width:710px}.forecast th{text-align:left;background:#f1f6fb;color:#637e91;font-size:.77rem;padding:12px}.forecast td{padding:12px;border-bottom:1px solid #e8eff6;font-size:.89rem}.forecast tr:last-child td{border-bottom:0}.forecast .wx{font-size:1.5rem;text-align:center}.forecast .rain{font-weight:800;color:#0674bd}.forecast .temp{font-weight:750;color:#cf553b}.period{text-align:center}.hourly{min-width:700px}.hourly td,.hourly th{padding:9px 12px}.note{font-size:.78rem;color:#6a8194;line-height:1.6}.hidden{display:none!important}footer{max-width:1120px;margin:0 auto 25px;padding:0 16px;color:#71889a;font-size:.79rem}a{color:#1676a5}@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:15px}.metric{padding:14px}.controls button{width:100%}.section-head{align-items:flex-start}.alert{align-items:flex-start}}@media(max-width:350px){.grid{gap:8px}.metric strong{font-size:1.2rem}}
+
+/* Iconos meteorologicos mas legibles en ambas tablas */
+.hourly td:nth-child(2){font-size:2rem;line-height:1.4;text-align:center;min-width:92px}
+.forecast:not(.hourly) td:nth-child(n+2):nth-child(-n+5){font-size:2rem;line-height:1.5;text-align:center;min-width:100px}
+@media(max-width:700px){.hourly td:nth-child(2),.forecast:not(.hourly) td:nth-child(n+2):nth-child(-n+5){font-size:2.15rem}}
+
+/* Identidad Barrick: se conserva íntegramente la tipografía Inter original. */
+:root{--barrick-blue:#00557E;--barrick-gold:#A39161;--barrick-red:#C62325;--barrick-green:#51857A;--barrick-ink:#17334d}
+body{background:#f5f7f8}
+header{background:linear-gradient(115deg,#004568 0%,#00557E 78%,#176985 100%);border-top:5px solid var(--barrick-gold)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:15px}
+.barrick-logo{display:block;width:205px;max-width:46%;height:auto;background:white;border-radius:7px;padding:11px 13px}
+.brand{color:#e7ddc4;opacity:1;text-align:right;letter-spacing:.13em}
+.title{letter-spacing:-.025em}.subtitle{color:#eaf2f5;opacity:1}
+.panel,.metric{border-color:#dbe2e5;box-shadow:0 8px 24px #00557e0d}
+.metric:first-child{background:linear-gradient(140deg,#e8f2f5,#fff)}
+.metric strong,h2{color:var(--barrick-blue)}
+button{background:var(--barrick-blue)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-color:var(--barrick-gold)}
+.tabs{background:#edf2f4}.tabs button{color:var(--barrick-blue)}.tabs button.active{color:var(--barrick-blue);box-shadow:0 2px 8px #00557e19}
+.forecast th{background:#edf3f5;color:#45677a}.forecast td{border-bottom-color:#e6ecee}
+.forecast .rain{color:var(--barrick-blue)}.forecast .temp{color:#a25b37}
+.alert{background:#eff7f3;border-color:#c7ded5;color:#245c4c}
+.alert.warn{background:#faf5e8;border-color:#e2d4b0;color:#806526}
+.alert.danger{background:#fbeeee;border-color:#e9c0c0;color:#a52a2b}
+.status{color:var(--barrick-blue)}a{color:var(--barrick-blue)}
+@media(max-width:700px){.brandrow{align-items:flex-start}.barrick-logo{width:155px}.brand{font-size:.62rem}}
+@media print{header{background:white!important;color:var(--barrick-blue)!important;border-top:4px solid var(--barrick-gold)}.title,.subtitle,.brand{color:var(--barrick-blue)!important}.panel,.metric{break-inside:avoid}svg{max-width:100%}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Encabezado exclusivo para el reporte impreso */
+.print-location{display:none}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body{background:white!important}
+ header{padding:8px 0 12px!important}
+ .brandrow{margin-bottom:8px}
+ .barrick-logo{width:145px;max-width:40%;padding:0}
+ .title{font-size:23pt!important;letter-spacing:0}
+ .subtitle{font-size:10pt}
+ main{margin:0 auto!important;padding:0!important;max-width:none}
+ .location-controls,#alerta,.tabs{display:none!important}
+ .print-location{display:block!important;border-top:2px solid var(--barrick-gold);border-bottom:1px solid #dbe2e5;padding:10px 0 12px;margin-bottom:12px;break-inside:avoid}
+ .print-kicker{font-size:8pt;font-weight:700;letter-spacing:.1em;color:#526b78}
+ #print-name{display:block;font-size:22pt;line-height:1.2;color:var(--barrick-blue);margin:3px 0 7px}
+ .print-details{display:flex;gap:22px;flex-wrap:wrap;font-size:10pt;color:#45677a}
+ .print-details b{color:#17334d;margin-left:4px}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px;margin:10px 0}
+ .metric,.panel{box-shadow:none!important;padding:9px!important}
+ .metric strong{font-size:15pt!important}
+ .chartbox{overflow:visible!important}
+ .chartbox svg{min-width:0!important;width:100%!important}
+ .forecast{min-width:0!important;width:100%;table-layout:auto}
+ .forecast td,.forecast th{padding:5px!important;font-size:8pt}
+ .forecast:not(.hourly) td:nth-child(n+2):nth-child(-n+5){min-width:0;font-size:15pt}
+ .tablewrap{overflow:visible!important}
+ #vista-grafico{display:block!important}
+ #vista-tabla{display:none!important}
+ .panel{break-inside:avoid}
+}
+
+.weather-tip[hidden]{display:none!important}
+.weather-tip{position:fixed;z-index:1000;pointer-events:none;width:245px;max-width:calc(100vw - 20px);padding:14px 16px;background:#fff;border:1px solid #d6e1e5;border-radius:12px;box-shadow:0 8px 28px #17334d30;color:#17334d;font-size:13px}
+.weather-tip h3{margin:0 0 10px;font-size:14px;line-height:1.35;color:#00557e}
+.weather-tip .tip-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:7px}
+.weather-tip .tip-row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.weather-tip .tip-rain{color:#00557e}.weather-tip .tip-temp{color:#927d43}.weather-tip .tip-wind{color:#397568}
+@media print{.weather-tip,.chart-hover-band{display:none!important}}
+
+.print-reading{display:none}
+@media print{
+ .print-reading{display:block;border:1px solid #dbe2e5;border-top:3px solid #a39161;border-radius:9px;padding:12px 15px;margin:0 0 13px;break-inside:avoid}
+ .print-reading h2{font-size:13pt;color:#00557e}
+ .reading-period{font-size:8pt;color:#526b78;margin:2px 0 9px}
+ .reading-item{padding:7px 0;border-top:1px solid #e1e8eb;break-inside:avoid}
+ .reading-item strong{font-size:9.5pt;color:#00557e}
+ .reading-item p{font-size:9.5pt;line-height:1.4;margin:3px 0 0;color:#17334d}
+ .reading-caution strong{color:#806526}
+}
+
+@media print{
+ html,body{background:#fff!important}
+ .daily-forecast{break-before:page;page-break-before:always;margin-bottom:10px}
+ .daily-forecast .section-head{margin-bottom:8px}
+ .daily-forecast .forecast td,.daily-forecast .forecast th{padding:4px 5px!important}
+ .daily-forecast .note{margin:8px 0 0}
+ .daily-reading{margin:0 0 9px;padding:10px 13px}
+ .daily-reading .reading-item{padding:5px 0}
+ .daily-reading .reading-item p{font-size:9pt;line-height:1.4}
+ main>.note{margin:7px 0}
+ footer{margin:0;padding:7px 0 0;border-top:1px solid #dbe2e5;font-size:8pt;break-inside:avoid}
+}
+
+/* Proporciones del logo en pantalla y en impresión */
+.barrick-logo{object-fit:contain;flex-shrink:0}
+.brandrow{min-width:0}
+.brand{min-width:0;overflow-wrap:anywhere}
+@media print{
+ .brandrow{display:grid!important;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:12px;margin-bottom:9px}
+ .barrick-logo{width:112px!important;max-width:100%!important;height:18px!important;object-fit:contain!important;object-position:left center;padding:0!important;border:0;border-radius:0;background:transparent}
+ .brand{font-size:7pt;line-height:1.3;letter-spacing:.06em;text-align:right}
+ header .wrap{width:100%;max-width:100%}
+ .title{overflow-wrap:break-word}
+}
+</style></head><body><header><div class="wrap"><div class="brandrow"><img class="barrick-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNjEuOTk3NTkiIGhlaWdodD0iNTYuMDE4NDQ4IiB2aWV3Qm94PSIwIDAgMzYxLjk5NzU5IDU2LjAxODQ0OCI+CiAgPHBhdGggc3R5bGU9ImZpbGw6I2EzOTE2MTtzdHJva2Utd2lkdGg6MC40NjY0MzE3MSIgZD0ibSAzNDYuNjk4Nyw1Ni4wMTg0NDggYyAzLjIxODMsLTEuMzA2MDA4IDExLjYxNDEsLTYuMTEwMjU1IDE1LjI5ODksLTcuMTgzMDQ4IC0zLjY4NDgsMCAtMS44NjU3LDAuMDQ2NjQgLTUuNTUwNSwwLjA0NjY0IEMgMjM3LjYwMDMsNDkuNTM1MDQ4IDExOC44MDAxLDUwLjU2MTE5NyAwLDUyLjQ3MzU2NyBjIDExNS41ODE3LDEuOTEyMzcgMjMxLjExNjksMi44OTE4NzcgMzQ2LjY5ODcsMy41NDQ4ODEiLz4KICA8cGF0aCBkPSJtIDMxMi44ODI0LDEuMDI2MTUgaCAxMC4wMjgyIHYgMTcuODY0MzM0IGggMC40NjY1IEwgMzQ2LjY5ODcsMS4wMjYxNSBoIDEzLjUyNjUgbCAtMjYuMzUzNCwxOS40OTY4NDUgMjguMTI1OCwyMi42Njg1ODEgaCAtMTQuMDg2MiBsIC0yNC40NDEsLTIwLjcwOTU2OCBoIC0wLjU1OTggdiAyMC43MDk1NjggaCAtMTAuMDI4MiB6IG0gLTIwLjI0MzIsOS44ODgzNTIgQyAyODguNDg4LDcuNjQ5NDggMjg0LjY2MzIsNi43NjMyNiAyODAuNzkxOSw2Ljc2MzI2IGMgLTExLjYxNDIsMCAtMTkuMzEwMyw2LjY2OTk3MyAtMTkuMzEwMywxNS4wNjU3NDQgMCw5LjAwMjEzMiA3LjY5NjEsMTUuNjcyMTA1IDE5LjMxMDMsMTUuNjcyMTA1IDQuNTI0MywwIDguOTA4OCwtMS41MzkyMjQgMTIuNjQwMywtNS4xMzA3NDggbCA4LjI1NTgsNC40MzExMDEgYyAtNS4wODQxLDUuMjI0MDM1IC0xMi43MzM2LDcuNTA5NTUgLTIwLjk4OTQsNy41MDk1NSAtMTcuMzUxMywwIC0yOS43NTg0LC04LjgxNTU1OSAtMjkuNzU4NCwtMjEuOTY4OTMzIEMgMjUwLjk0MDIsOC44MTU1NTkgMjYzLjM0NzMsMCAyODAuNjk4NiwwIGMgNy42NDk0LDAgMTQuMTc5NSwxLjg2NTcyNyAxOS43Myw2LjY2OTk3MyB6IE0gMjI3LjA1ODksMS4wMjYxNSBoIDEwLjAyODMgdiA0Mi4xNjU0MjYgaCAtMTAuMDI4MyB6IG0gLTU0LjM4NTksMCBoIDE5LjU5MDEgYyAxMC44MjEyLDAgMjAuOTg5NCwyLjYxMjAxNyAyMC45ODk0LDEyLjA4MDU4MSAwLDYuMDYzNjEyIC00LjcxMDksMTAuNTQxMzU3IC0xMy4wNiwxMS40Mjc1NzcgbCAxNC45NzI0LDE4LjY1NzI2OCBIIDIwMy4wODQzIEwgMTkwLjAyNDIsMjUuMzI3MjQyIGggLTcuMzIyOSBWIDQzLjE5MTU3NiBIIDE3Mi42NzMgWiBtIDE3LjgxNzcsMTcuODY0MzM0IGMgNS42NDM4LDAgMTIuMjY3MSwtMC4zNzMxNDUgMTIuMjY3MSwtNS44MzAzOTYgMCwtNC45OTA4MiAtNi4yMDM1LC01LjU5NzE4MSAtMTEuMzgwOSwtNS41OTcxODEgaCAtOC42NzU2IFYgMTguODkwNDg0IFogTSAxMTguMDA3MiwxLjAyNjE1IGggMTkuNTkwMSBjIDEwLjgyMTIsMCAyMC45ODk0LDIuNjEyMDE3IDIwLjk4OTQsMTIuMDgwNTgxIDAsNi4wNjM2MTIgLTQuNzEwOSwxMC41NDEzNTcgLTEzLjA2LDExLjQyNzU3NyBsIDE0Ljk3MjQsMTguNjU3MjY4IEggMTQ4LjQxODUgTCAxMzUuMzU4NCwyNS4zMjcyNDIgaCAtNy4zMjI5IHYgMTcuODY0MzM0IGggLTEwLjAyODMgeiBtIDE3LjgxNzcsMTcuODY0MzM0IGMgNS42NDM4LDAgMTIuMjY3MSwtMC4zNzMxNDUgMTIuMjY3MSwtNS44MzAzOTYgMCwtNC45OTA4MiAtNi4yMDM1LC01LjU5NzE4MSAtMTEuMzgwOSwtNS41OTcxODEgaCAtOC42NzU2IFYgMTguODkwNDg0IFogTSA3NC4yNTU5LDEuMDI2MTUgaCA4LjY3NTYgTCAxMDcuMTg2LDQzLjE5MTU3NiBIIDk1LjcxMTcgTCA5MC40NDExLDMzLjUzNjQ0IEggNjYgbCAtNS4wMzc0LDkuNjU1MTM2IEggNDkuNzY4MiBaIE0gODYuOTg5NSwyNy4wOTk2ODIgNzguMzEzOCw5LjkzNDk5NSA2OS40OTgzLDI3LjA5OTY4MiBaIE0gMC4wNDY2LDEuMDI2MTUgaCAyMS45MjIzIGMgOC40ODkxLDAgMTcuMjU4LDIuOTM4NTE5IDE3LjI1OCwxMC41ODggMCw0Ljc1NzYwMyAtMy45NjQ3LDcuOTI5MzM5IC05Ljc5NTEsOS4yMzUzNDcgdiAwLjEzOTkzIGMgNy4wODk4LDAuNjA2MzYxIDEyLjE3MzksNC43NTc2MDMgMTIuMTczOSwxMC4xNjgyMTEgMCw5LjE4ODcwNSAtMTAuNjgxMywxMi4wMzM5MzggLTIxLjMxNiwxMi4wMzM5MzggSCAwLjA0NjYgWiBtIDEwLjAyODMsMTcuMTE4MDQ0IGggOS4xNDIgYyA2LjY3LDAgMTAuMDI4MywtMi4xNDU1ODYgMTAuMDI4MywtNS4zMTczMjIgMCwtMy42MzgxNjcgLTMuMzU4MywtNS40MTA2MDggLTEwLjkxNDUsLTUuNDEwNjA4IGggLTguMjU1OCB6IG0gMCwxOC42MTA2MjUgaCA5LjIzNTMgYyA1LjE3NzQsMCAxMi4zMTM4LC0wLjY1MzAwNSAxMi4zMTM4LC02LjIwMzU0MiAwLC00LjQzMTEwMSAtMy44MjQ3LC01Ljk3MDMyNiAtMTEuOTQwNiwtNS45NzAzMjYgaCAtOS42MDg1IHoiIHN0eWxlPSJmaWxsOiMwMDU1ODE7c3Ryb2tlLXdpZHRoOjAuNDY2NDMxNzEiLz4KPC9zdmc+Cg==" alt="Barrick"><div class="brand">MEDIO AMBIENTE · MONITOREO METEOROLÓGICO</div></div><div class="title">PRONÓSTICO METEOROLÓGICO</div><p class="subtitle">Precipitación, temperatura y condiciones atmosféricas</p></div></header><main><section class="print-location" aria-label="Punto de monitoreo"><div class="print-kicker">PUNTO DE MONITOREO METEOROLÓGICO</div><strong id="print-name">—</strong><div class="print-details"><span>Coordenadas <b id="print-coords">—</b></span><span>Altitud <b id="print-alt">—</b></span></div></section>
+<section class="panel location-controls"><div class="controls"><div class="field"><label for="ubicacion">📍 Ubicación de monitoreo</label><select id="ubicacion"></select></div><div style="width:150px;max-width:100%"><label for="umbral">Alerta 24 h (mm)</label><input id="umbral" type="number" min="0.1" max="500" step="0.5" value="10"></div><button id="actualizar" type="button">↻ Actualizar</button></div><p class="location" id="sitio"></p><div class="status" id="estado" role="status" aria-live="polite">Preparando datos…</div></section>
+<div class="grid"><div class="metric"><div class="icon">🌧️</div><div class="label">Lluvia próxima hora</div><strong id="lluvia">—</strong><div class="muted">Acumulado estimado</div></div><div class="metric"><div class="icon">🌡️</div><div class="label">Temperatura</div><strong id="temp">—</strong><div class="muted">Pronóstico actual</div></div><div class="metric"><div class="icon">💧</div><div class="label">Humedad relativa</div><strong id="humedad">—</strong><div class="muted">Porcentaje</div></div><div class="metric"><div class="icon">💨</div><div class="label">Velocidad del viento</div><strong id="viento">—</strong><div class="muted">Metros por segundo</div></div></div>
+<div id="alerta" class="alert"><div class="badge">ℹ️</div><div><strong>Evaluando precipitación…</strong><small>Los avisos se calculan a partir del pronóstico, no son alertas oficiales.</small></div></div>
+<section class="panel"><div class="section-head"><div><h2>📈 Evolución horaria</h2><div class="muted">Próximas 24 horas · hora de Perú (UTC−5)</div></div><div class="tabs"><button id="tab-grafico" class="active" type="button" aria-pressed="true">Gráfico</button><button id="tab-tabla" type="button" aria-pressed="false">Tabla</button></div></div><div id="vista-grafico" class="chartbox"><svg id="grafico" viewBox="0 0 980 330" role="img" aria-label="Gráfico de temperatura, precipitación y viento por hora"></svg><div class="legend"><span><b style="background:#A39161"></b>Temperatura (°C)</span><span><b style="background:#00557E"></b>Precipitación (mm)</span><span><b style="background:#51857A"></b>Viento (m/s)</span></div></div><div id="vista-tabla" class="tablewrap hidden"><table class="forecast hourly"><thead><tr><th>Fecha / hora</th><th>Estado</th><th>Lluvia (mm)</th><th>Temp. (°C)</th><th>Humedad (%)</th><th>Viento (m/s)</th></tr></thead><tbody id="horario"></tbody></table></div></section>
+<section class="print-reading" aria-label="Interpretación y precauciones">
+<h2>Interpretación y precauciones</h2>
+<p class="reading-period" id="reading-period">Próximas 24 horas · hora de Perú</p>
+<div class="reading-item"><strong>Precipitación</strong><p id="reading-rain">Sin datos disponibles.</p></div>
+<div class="reading-item"><strong>Condiciones previstas</strong><p id="reading-conditions">Sin datos disponibles.</p></div>
+<div class="reading-item reading-caution"><strong>Precaución operativa</strong><p id="reading-caution">Verificar las condiciones locales antes de iniciar trabajos.</p></div>
+</section>
+<section class="panel daily-forecast"><div class="section-head"><h2>🗓️ Pronóstico por día</h2><span class="muted">Mañana · tarde · noche · madrugada</span></div><div class="tablewrap"><table class="forecast"><thead><tr><th>Día</th><th class="period">Madrugada</th><th class="period">Mañana</th><th class="period">Tarde</th><th class="period">Noche</th><th>Máx. / mín.</th><th>Lluvia (mm)*</th></tr></thead><tbody id="diario"></tbody></table></div><p class="note">* El acumulado diario solo suma intervalos horarios de 1 hora disponibles. Se indica «parcial» cuando no hay 24 intervalos. Los iconos representan las condiciones estimadas, no observaciones.</p></section>
+<section class="print-reading daily-reading" aria-label="Interpretación de los próximos días">
+<h2>Interpretación de los próximos días</h2>
+<p class="reading-period" id="daily-period">Horizonte de pronóstico</p>
+<div class="reading-item"><strong>Distribución de las lluvias</strong><p id="daily-rain">Sin datos disponibles.</p></div>
+<div class="reading-item"><strong>Acumulados y cobertura del pronóstico</strong><p id="daily-amount">Sin datos disponibles.</p></div>
+<div class="reading-item"><strong>Temperatura y tendencia</strong><p id="daily-temp">Sin datos disponibles.</p></div>
+<div class="reading-item reading-caution"><strong>Precaución y planificación</strong><p id="daily-caution">Verificar las condiciones locales y consultar las actualizaciones del pronóstico.</p></div>
+</section>
+<p class="note">⚠️ Herramienta informativa. No sustituye los avisos meteorológicos oficiales ni los protocolos de seguridad de la empresa. En terreno montañoso, los pronósticos pueden diferir de las condiciones reales.</p></main><footer>Datos meteorológicos obtenidos de: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Aplicación independiente para MBP</footer>
+<script>
+'use strict';
+const UBICACIONES=[
+{nombre:'Mina Pierina',lat:-9.44583,lon:-77.58472,altitude:3786},
+{nombre:'Tártaro Local',lat:-8.864883,lon:-77.356903},
+{nombre:'Tártaro Distrital',lat:-8.331370,lon:-77.974455},
+{nombre:'Cordillera Negra',lat:-7.843109,lon:-78.095595},
+{nombre:'Yauri',lat:-14.794153,lon:-71.404825},
+{nombre:'La Planada',lat:-14.473715,lon:-71.394890}
+];
+const API='https://api.met.no/weatherapi/locationforecast/2.0/compact';
+const $=id=>document.getElementById(id),fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'—';
+const hora=iso=>new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',hour:'2-digit',hour12:false}).format(new Date(iso));
+const fecha=iso=>new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'short',day:'numeric',month:'short'}).format(new Date(iso));
+const dia=iso=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));
+const localHour=iso=>Number(new Intl.DateTimeFormat('en-GB',{timeZone:'America/Lima',hour:'2-digit',hourCycle:'h23'}).format(new Date(iso)));
+const val=(x,k)=>x.data?.instant?.details?.[k];const rain=x=>x.data?.next_1_hours?.details?.precipitation_amount;
+const symbol=x=>x.data?.next_1_hours?.summary?.symbol_code||x.data?.next_6_hours?.summary?.symbol_code||x.data?.next_12_hours?.summary?.symbol_code||'';
+function icon(code){if(!code)return '🌡️';if(/thunder/.test(code))return '⛈️';if(/snow|sleet/.test(code))return '🌨️';if(/rain|drizzle/.test(code))return /sun|clearsky|fair/.test(code)?'🌦️':'🌧️';if(/fog/.test(code))return '🌫️';if(/partlycloudy/.test(code))return '⛅';if(/cloudy/.test(code))return '☁️';if(/clearsky|fair/.test(code))return /night/.test(code)?'🌙':'☀️';return '🌤️';}
+function url(s){return `${API}?lat=${s.lat.toFixed(4)}&lon=${s.lon.toFixed(4)}${Number.isFinite(s.altitude)?'&altitude='+Math.round(s.altitude):''}`;}
+function row(id,values){const tr=document.createElement('tr');for(const v of values){const td=document.createElement('td');td.textContent=v;tr.append(td);}$(id).append(tr);}
+
+const weatherTip=document.createElement('div');
+weatherTip.className='weather-tip'; weatherTip.hidden=true; weatherTip.setAttribute('role','tooltip'); document.body.append(weatherTip);
+let activeWeatherHit=null;
+function hideWeatherTip(){weatherTip.hidden=true; if(activeWeatherHit)activeWeatherHit.setAttribute('aria-expanded','false'); activeWeatherHit=null; const band=$('grafico').querySelector('.chart-hover-band'); if(band)band.setAttribute('visibility','hidden');}
+function showWeatherTip(item,hit,cx,cy,band,x,w){
+ activeWeatherHit=hit; hit.setAttribute('aria-expanded','true');
+ band.setAttribute('x',x-w/2);band.setAttribute('visibility','visible');
+ weatherTip.replaceChildren();
+ const heading=document.createElement('h3');
+ const day=new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'long',day:'numeric',month:'short'}).format(new Date(item.time));
+ const end=hora(new Date(new Date(item.time).getTime()+3600000).toISOString());
+ heading.textContent=day+' · '+hora(item.time)+':00–'+end+':00'; weatherTip.append(heading);
+ const rows=[['Temperatura',val(item,'air_temperature'),' °C','tip-temp',1],['Precipitación',rain(item),' mm','tip-rain',1],['Viento',val(item,'wind_speed'),' m/s','tip-wind',1],['Humedad',val(item,'relative_humidity'),' %','',0]];
+ for(const [label,value,unit,cls,d] of rows){const row=document.createElement('div');row.className='tip-row';const name=document.createElement('span');name.textContent=label;const valueEl=document.createElement('b');valueEl.className=cls;valueEl.textContent=Number.isFinite(value)?fmt(value,d)+unit:'Sin dato';row.append(name,valueEl);weatherTip.append(row);}
+ weatherTip.hidden=false;
+ const box=weatherTip.getBoundingClientRect(),gap=14;
+ const left=Math.max(8,Math.min(cx+gap,window.innerWidth-box.width-8));
+ const top=cy+gap+box.height<=window.innerHeight-8?cy+gap:Math.max(8,cy-box.height-gap);
+ weatherTip.style.left=left+'px';weatherTip.style.top=top+'px';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideWeatherTip();});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.weather-hit'))hideWeatherTip();});
+window.addEventListener('scroll',hideWeatherTip,true);window.addEventListener('resize',hideWeatherTip);
+
+function drawGraph(list){const svg=$('grafico');svg.replaceChildren();const NS='http://www.w3.org/2000/svg';const make=(tag,attrs,text)=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs||{}))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;svg.append(el);return el;};
+ const n=list.length;if(!n)return;const left=48,right=958,top=34,base=257,w=(right-left)/Math.max(1,n-1);const temps=list.map(x=>val(x,'air_temperature'));const winds=list.map(x=>val(x,'wind_speed'));const rains=list.map(rain);const validT=temps.filter(Number.isFinite);const minT=validT.length?Math.floor(Math.min(...validT)-2):0,maxT=validT.length?Math.ceil(Math.max(...validT)+2):30;const tRange=Math.max(1,maxT-minT);const maxR=Math.max(1,...rains.filter(Number.isFinite));const maxW=Math.max(2,...winds.filter(Number.isFinite));
+ for(let j=0;j<=4;j++){const y=top+(base-top)*j/4;make('line',{x1:left,y1:y,x2:right,y2:y,stroke:'#e1eaf2','stroke-width':1});make('text',{x:8,y:y+4,fill:'#72889b','font-size':13},fmt(maxT-tRange*j/4,0)+'°');}
+ const barW=Math.min(24,w*.62);for(let i=0;i<n;i++){const x=left+i*w;const v=rains[i];if(Number.isFinite(v)){const height=v/maxR*60;make('rect',{x:x-barW/2,y:base-height,width:barW,height:height||1,rx:2,fill:'#00557E'});}if(i%2===0||n<12){make('text',{x,y:base+23,'text-anchor':'middle',fill:'#657f94','font-size':12},hora(list[i].time));}make('text',{x,y:top-10,'text-anchor':'middle','font-size':19},icon(symbol(list[i])));}
+ function line(values,scale,color){let pts=[];function flush(){if(pts.length>1)make('polyline',{points:pts.join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'});pts=[];}values.forEach((v,i)=>{if(!Number.isFinite(v)){flush();return;}pts.push(`${left+i*w},${scale(v)}`);});flush();}
+ line(temps,v=>top+(maxT-v)/tRange*(base-top),'#A39161');line(winds,v=>279-v/maxW*45,'#51857A');make('line',{x1:left,y1:base,x2:right,y2:base,stroke:'#bacbd9','stroke-width':1});make('text',{x:left,y:318,fill:'#637c91','font-size':12},'Líneas: temperatura y viento · Barras: precipitación (escala relativa)');
+ hideWeatherTip();
+ const band=make('rect',{class:'chart-hover-band',x:0,y:top,width:w,height:base-top,fill:'#00557e',opacity:.09,visibility:'hidden','pointer-events':'none'});
+ for(let i=0;i<n;i++){
+  const item=list[i],x=left+i*w;
+  const hit=make('rect',{class:'weather-hit',x:x-w/2,y:0,width:w,height:base+27,fill:'transparent',tabindex:0,role:'button','aria-label':fecha(item.time)+' '+hora(item.time)+':00, ver datos','aria-expanded':'false',style:'cursor:crosshair'});
+  hit.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showWeatherTip(item,hit,e.clientX,e.clientY,band,x,w);});
+  hit.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')showWeatherTip(item,hit,e.clientX,e.clientY,band,x,w);});
+  hit.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hideWeatherTip();});
+  const showAtCenter=()=>{const r=hit.getBoundingClientRect();showWeatherTip(item,hit,r.left+r.width/2,r.top+r.height/2,band,x,w);};
+  hit.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){if(activeWeatherHit===hit)hideWeatherTip();else showAtCenter();}});
+  hit.addEventListener('focus',showAtCenter);
+  hit.addEventListener('blur',hideWeatherTip);
+  hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showAtCenter();}});
+ }
+
+}
+let lastData=null;
+
+function updatePrintReading(list,now){
+ const start=Math.floor(now/3600000)*3600000;
+ const hours=list.filter(x=>{const t=Date.parse(x.time);return t>=start&&t<start+24*3600000;});
+ const wet=hours.filter(x=>Number.isFinite(rain(x)));
+ const winds=hours.filter(x=>Number.isFinite(val(x,'wind_speed')));
+ const temps=hours.map(x=>val(x,'air_temperature')).filter(Number.isFinite);
+ const threshold=Number($('umbral').value)||10;
+ const total=wet.reduce((sum,x)=>sum+rain(x),0);
+ const peak=wet.reduce((best,x)=>!best||rain(x)>rain(best)?x:best,null);
+ const peakWind=winds.reduce((best,x)=>!best||val(x,'wind_speed')>val(best,'wind_speed')?x:best,null);
+ $('reading-period').textContent='Ventana de 24 h desde '+fecha(new Date(start).toISOString())+' '+hora(new Date(start).toISOString())+':00 · hora de Perú';
+ $('reading-rain').textContent=wet.length
+ ? 'Acumulado previsto de '+fmt(total)+' mm en '+wet.length+' de 24 intervalos disponibles. '+(total>=threshold?'Alcanza o supera el umbral de '+fmt(threshold)+' mm. ':'Se mantiene por debajo del umbral de '+fmt(threshold)+' mm. ')+(peak&&rain(peak)>0?'Mayor intensidad horaria prevista a las '+hora(peak.time)+':00 ('+fmt(rain(peak))+' mm).':'Sin lluvia prevista en los intervalos disponibles.')+(wet.length<24?' Cobertura parcial.':'')
+ : 'No hay acumulados horarios disponibles para evaluar la precipitación.';
+ const conditions=[];
+ if(temps.length)conditions.push('Temperatura prevista entre '+fmt(Math.min(...temps))+' y '+fmt(Math.max(...temps))+' °C.');
+ if(peakWind)conditions.push('Viento máximo horario previsto de '+fmt(val(peakWind,'wind_speed'))+' m/s a las '+hora(peakWind.time)+':00.');
+ $('reading-conditions').textContent=conditions.join(' ')||'Sin datos suficientes de temperatura o viento.';
+ $('reading-caution').textContent=!wet.length||wet.length<24
+ ? 'La cobertura de lluvia es incompleta. Revisar la actualización y verificar las condiciones en campo antes de trabajos y desplazamientos.'
+ : total>=threshold
+ ? 'Priorizar la revisión de drenajes y accesos. Evaluar trabajos al aire libre según las condiciones reales y los protocolos de seguridad.'
+ : total>=threshold*.6
+ ? 'Revisar accesos y drenajes antes de actividades expuestas a lluvia. Seguir las actualizaciones del pronóstico.'
+ : 'Para actividades al aire libre, verificar las condiciones locales y el estado de las vías. El pronóstico puede variar durante la jornada.';
+}
+
+
+function updateDailyReading(days,now){
+ const today=dia(new Date(now).toISOString());
+ const future=days.filter(d=>dia(d.time)>today);
+ const rows=future.length?future:days;
+ const put=(id,msg)=>$(id).textContent=msg;
+ if(!rows.length){
+  put('daily-period','Pronóstico no disponible');
+  for(const id of ['daily-rain','daily-amount','daily-temp'])put(id,'Sin datos disponibles.');
+  put('daily-caution','Actualizar el pronóstico y verificar las condiciones locales.');
+  return;
+ }
+ put('daily-period',fecha(rows[0].time)+' al '+fecha(rows[rows.length-1].time)+' · hora de Perú');
+ const wetSymbol=code=>/rain|drizzle|sleet|snow|thunder/.test(code);
+ const stats=rows.map(d=>({d,
+  parts:d.parts.map(part=>part.length?symbol(part[Math.floor(part.length/2)]):''),
+  storm:d.parts.some(part=>part.some(x=>/thunder/.test(symbol(x))))
+ }));
+ const rainy=stats.filter(x=>x.parts.some(wetSymbol)||x.d.sum>0);
+ const observed=stats.filter(x=>x.parts.some(Boolean)||x.d.count>0);
+ const parts=['madrugada','mañana','tarde','noche'];
+ const freq=parts.map((_,i)=>rainy.filter(x=>wetSymbol(x.parts[i])).length);
+ const maxFreq=Math.max(...freq);
+ const dominant=parts.filter((_,i)=>maxFreq>0&&freq[i]===maxFreq);
+ put('daily-rain',observed.length
+  ? (rainy.length?'Se prevén precipitaciones en '+rainy.length+' de '+rows.length+' días mostrados: '+rainy.map(x=>fecha(x.d.time)).join(', ')+'. '+(dominant.length?'Los iconos de precipitación aparecen con mayor frecuencia en '+dominant.join(' y ')+'.':''):'No se identifica precipitación en los datos disponibles para los próximos días.')+(observed.length<rows.length?' Algunos días tienen información incompleta.':'')
+  : 'Información insuficiente para identificar jornadas con precipitación.');
+ const complete=rows.filter(d=>d.count===24);
+ const partial=rows.filter(d=>d.count>0&&d.count<24);
+ const missing=rows.filter(d=>d.count===0);
+ const largest=complete.reduce((best,d)=>!best||d.sum>best.sum?d:best,null);
+ const amount=[];
+ if(largest)amount.push('El mayor acumulado entre los días con 24 horas de datos corresponde a '+fecha(largest.time)+' ('+fmt(largest.sum)+' mm).');
+ else amount.push('No hay días con 24 horas de acumulados disponibles para comparar.');
+ if(partial.length)amount.push(partial.length+' día(s) con acumulado parcial.');
+ if(missing.length)amount.push(missing.length+' día(s) sin acumulado horario disponible. La ausencia de estos valores no equivale a ausencia de lluvia.');
+ put('daily-amount',amount.join(' '));
+ const withTemp=rows.filter(d=>d.t.length);
+ if(withTemp.length){
+  const min=withTemp.reduce((best,d)=>Math.min(...d.t)<Math.min(...best.t)?d:best);
+  const max=withTemp.reduce((best,d)=>Math.max(...d.t)>Math.max(...best.t)?d:best);
+  const tmin=Math.min(...min.t),tmax=Math.max(...max.t);
+  put('daily-temp','Temperaturas previstas entre '+fmt(tmin,0)+' y '+fmt(tmax,0)+' °C. El valor mínimo se estima para el '+fecha(min.time)+' y el máximo para el '+fecha(max.time)+'.');
+ }else put('daily-temp','Sin datos de temperatura para el periodo.');
+ const storms=stats.filter(x=>x.storm);
+ put('daily-caution',(storms.length?'Se indican posibles tormentas en '+storms.map(x=>fecha(x.d.time)).join(', ')+'. Consultar las alertas meteorológicas y aplicar el protocolo de seguridad correspondiente. ':rainy.length?'Considerar las jornadas con precipitación al programar trabajos al aire libre y desplazamientos. Verificar el estado de accesos y drenajes. ':'Verificar las condiciones locales al programar los trabajos. ')+ 'Revisar el pronóstico diariamente, especialmente para las fechas más alejadas.');
+}
+
+function render(data){const items=data?.properties?.timeseries;if(!Array.isArray(items)||!items.length)throw Error('No hay datos meteorológicos.');lastData=data;const now=Date.now();const list=items.filter(x=>new Date(x.time).getTime()>=now-3600000);if(!list.length)throw Error('No hay datos futuros.');const first=list[0],r=rain(first);$('lluvia').textContent=Number.isFinite(r)?fmt(r)+' mm':'Sin dato';$('temp').textContent=Number.isFinite(val(first,'air_temperature'))?fmt(val(first,'air_temperature'))+' °C':'Sin dato';$('humedad').textContent=Number.isFinite(val(first,'relative_humidity'))?fmt(val(first,'relative_humidity'),0)+' %':'Sin dato';$('viento').textContent=Number.isFinite(val(first,'wind_speed'))?fmt(val(first,'wind_speed'))+' m/s':'Sin dato';
+ const next24=list.filter(x=>new Date(x.time).getTime()<now+24*3600000&&Number.isFinite(rain(x)));const sum24=next24.reduce((s,x)=>s+rain(x),0),threshold=Number($('umbral').value)||10;const complete=next24.length>=23;const a=$('alerta');a.className='alert'+(sum24>=threshold?' danger':sum24>=threshold*.6?' warn':'');a.replaceChildren();const badge=document.createElement('div');badge.className='badge';badge.textContent=sum24>=threshold?'🚨':sum24>=threshold*.6?'⚠️':'✅';const content=document.createElement('div');const strong=document.createElement('strong');strong.textContent=sum24>=threshold?'ALERTA DE PRECIPITACIÓN':sum24>=threshold*.6?'PRECAUCIÓN POR PRECIPITACIÓN':'PRECIPITACIÓN BAJO EL UMBRAL';const small=document.createElement('small');small.textContent=`Acumulado estimado: ${fmt(sum24)} mm en ${next24.length} intervalos horarios disponibles, frente al umbral configurable de ${fmt(threshold)} mm / 24 h. ${complete?'':'Cobertura incompleta: interpretar con precaución.'}`;content.append(strong,small);a.append(badge,content);
+ updatePrintReading(list,now);const first24=list.slice(0,24);drawGraph(first24);$('horario').replaceChildren();for(const x of first24)row('horario',[fecha(x.time)+' '+hora(x.time)+':00',icon(symbol(x)),fmt(rain(x)),fmt(val(x,'air_temperature')),fmt(val(x,'relative_humidity'),0),fmt(val(x,'wind_speed'))]);
+ const days=new Map();for(const x of list){const k=dia(x.time);if(!days.has(k))days.set(k,{time:x.time,parts:[[],[],[],[]],t:[],sum:0,count:0});const d=days.get(k),h=localHour(x.time),part=h<6?0:h<12?1:h<18?2:3;d.parts[part].push(x);const t=val(x,'air_temperature');if(Number.isFinite(t))d.t.push(t);const p=rain(x);if(Number.isFinite(p)){d.sum+=p;d.count++;}}
+ const displayedDays=[...days.values()].slice(0,9);updateDailyReading(displayedDays,now);
+ $('diario').replaceChildren();for(const d of displayedDays){const icons=d.parts.map(part=>{if(!part.length)return '—';const mid=part[Math.floor(part.length/2)];return icon(symbol(mid));});row('diario',[fecha(d.time),...icons,d.t.length?`${fmt(Math.max(...d.t),0)}° / ${fmt(Math.min(...d.t),0)}°`:'—',d.count?`${fmt(d.sum)}${d.count<24?' (parcial)':''}`:'Sin dato']);}
+}
+async function load(force=false){const s=UBICACIONES[Number($('ubicacion').value)];if(!s)return;$('print-name').textContent=s.nombre.toLocaleUpperCase('es-PE');$('print-coords').textContent=`${s.lat}, ${s.lon}`;$('print-alt').textContent=Number.isFinite(s.altitude)?s.altitude.toLocaleString('es-PE')+' msnm':'No registrada';$('sitio').textContent=`${s.nombre} · ${s.lat}, ${s.lon}${Number.isFinite(s.altitude)?' · '+s.altitude+' msnm':''}`;$('actualizar').disabled=true;$('estado').textContent='Consultando pronóstico…';$('estado').className='status';const key='meteo_moderno_'+url(s);let saved=null;try{try{saved=JSON.parse(localStorage.getItem(key)||'null');}catch(_){}if(!force&&saved&&Date.now()<saved.expires){render(saved.data);$('estado').textContent='Datos cargados desde caché.';return;}const response=await fetch(url(s));if(!response.ok)throw Error(`HTTP ${response.status}`);const data=await response.json();render(data);const expires=Date.parse(response.headers.get('Expires')||'');try{localStorage.setItem(key,JSON.stringify({data,expires:Number.isFinite(expires)&&expires>Date.now()?expires:Date.now()+30*60*1000}));}catch(_){}$('estado').textContent='Pronóstico actualizado correctamente · Horarios de Perú.';}catch(e){if(saved?.data){render(saved.data);$('estado').textContent='Sin actualización: mostrando datos guardados que pueden estar desactualizados. '+e.message;$('estado').className='status error';}else{$('estado').textContent='No fue posible cargar datos: '+e.message;$('estado').className='status error';}}finally{$('actualizar').disabled=false;}}
+UBICACIONES.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.nombre;$('ubicacion').append(o);});$('ubicacion').addEventListener('change',()=>load());$('actualizar').addEventListener('click',()=>load(true));$('umbral').addEventListener('change',()=>{let n=Number($('umbral').value);if(!Number.isFinite(n)||n<=0)n=10;$('umbral').value=Math.min(500,Math.max(.1,n));if(lastData)render(lastData);});for(const name of ['grafico','tabla']){$('tab-'+name).addEventListener('click',()=>{for(const x of ['grafico','tabla']){$('tab-'+x).classList.toggle('active',x===name);$('tab-'+x).setAttribute('aria-pressed',String(x===name));$('vista-'+x).classList.toggle('hidden',x!==name);}});}load();
+</script></body></html>
